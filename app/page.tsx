@@ -148,7 +148,7 @@ export default function Home() {
                 {contact.email && (
                   <li><span>Correo</span><ContactLink href={`mailto:${contact.email}`} channel="email">{contact.email}</ContactLink></li>
                 )}
-                {contact.zones.length > 0 && <li><span>Zonas</span><p>{contact.zones.join(", ")}</p></li>}
+                {contact.zones.length > 0 && <li><span>Zonas</span><p>{contact.zones.join(", ")}{contact.zonesNote && ` ${contact.zonesNote}`}</p></li>}
                 {contact.hours && <li><span>Horario</span><p>{contact.hours}</p></li>}
               </ul>
             )}

@@ -10,20 +10,23 @@ export const contact = {
 
   // TODO: WhatsApp general, en formato internacional sin "+", espacios ni guiones.
   // Ejemplo: "50688887777". Si queda vacío, los botones llevan al formulario.
-  whatsapp: "",
+  whatsapp: "89476316",
 
   // TODO (opcional): un WhatsApp distinto por servicio. Si un servicio no tiene
   // número propio, se usa el general. Claves: gas, agua, fontaneria, jardineria, obra.
   whatsappByService: {} as Partial<Record<string, string>>,
 
   // TODO: teléfono tal como se muestra. Ejemplo: "+506 8888-7777".
-  phone: "",
+  phone: "+506 8947-6316",
 
   // TODO: correo de contacto. Ejemplo: "info@solucionesintegrales.cr".
   email: "",
 
   // TODO: zonas donde trabajan. Ejemplo: ["San José", "Heredia", "Alajuela"].
-  zones: [] as string[],
+  zones: ["San José", "Cartago"] as string[],
+
+  // Texto que acompaña a las zonas en la web (vacío = no se muestra).
+  zonesNote: "y donde haga falta llegar",
 
   // TODO: horario de atención. Ejemplo: "Lunes a sábado, 7:00 a. m. a 5:00 p. m."
   hours: "",
