@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# Si cambia el dominio, actualice esta URL y la de sitemap.xml (y siteUrl en app/data/contact.ts).
+Sitemap: https://soluciones-six.vercel.app/sitemap.xml

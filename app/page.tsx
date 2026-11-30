@@ -1,7 +1,9 @@
 import Image from "next/image";
 import { PlasmaCanvas } from "./PlasmaCanvas";
 import { Portfolio } from "./Portfolio";
-import { services } from "./data/services";
+import { ContactLink } from "./ContactLink";
+import { contact, phoneLink, socialLinks, whatsappLink } from "./data/contact";
+import { QuoteForm } from "./QuoteForm";
 
 const process = [
   ["01", "Nos cuenta", "Escuchamos la necesidad y reunimos la información clave."],
@@ -12,6 +14,12 @@ const process = [
 
 export default function Home() {
   const serviceLabels = ["Gas LP", "Agua y bombeo", "Fontanería", "Jardinería", "Construcción"];
+  // Sin WhatsApp configurado, los botones de contacto llevan al formulario.
+  const whatsapp = whatsappLink("Hola, vi su página y quiero cotizar un trabajo.");
+  const quoteHref = whatsapp ?? "#contacto";
+  const quoteChannel = whatsapp ? "whatsapp" : "form";
+  const phone = phoneLink();
+  const socials = socialLinks();
 
   return (
     <main>
@@ -21,14 +29,16 @@ export default function Home() {
 
         <header className="site-header">
           <a className="brand" href="#inicio" aria-label="Soluciones Integrales, inicio">
-            <Image src="/logo.png" alt="Soluciones Integrales" width={1774} height={887} priority />
+            <Image src="/logo.png" alt="Soluciones Integrales" width={640} height={320} priority />
           </a>
           <nav aria-label="Navegación principal">
             <a href="#servicios">Servicios</a>
             <a href="#nosotros">Nosotros</a>
             <a href="#proyectos">Proyectos</a>
           </nav>
-          <a className="header-cta" href="#contacto">Cotizar proyecto</a>
+          <ContactLink className="header-cta" href={quoteHref} channel={quoteChannel}>
+            {whatsapp ? "WhatsApp" : "Cotizar proyecto"}
+          </ContactLink>
         </header>
 
         <div className="hero-content">
@@ -39,9 +49,9 @@ export default function Home() {
             Coordinamos cada detalle para que usted no tenga que hacerlo.
           </p>
           <div className="hero-actions">
-            <a className="primary-button" href="#contacto">
-              Solicitar cotización <span aria-hidden="true">↗</span>
-            </a>
+            <ContactLink className="primary-button" href={quoteHref} channel={quoteChannel}>
+              {whatsapp ? "Cotizar por WhatsApp" : "Solicitar cotización"} <span aria-hidden="true">↗</span>
+            </ContactLink>
             <a className="secondary-button" href="#servicios">Explorar servicios</a>
           </div>
         </div>
@@ -129,34 +139,22 @@ export default function Home() {
               <span>Cotización clara</span>
               <span>Atención en Costa Rica</span>
             </div>
+            {(whatsapp || phone || contact.email || contact.zones.length > 0 || contact.hours) && (
+              <ul className="contact-channels" aria-label="Otros medios de contacto">
+                {whatsapp && (
+                  <li><span>WhatsApp</span><ContactLink href={whatsapp} channel="whatsapp">Escríbanos directamente ↗</ContactLink></li>
+                )}
+                {phone && <li><span>Teléfono</span><ContactLink href={phone} channel="phone">{contact.phone}</ContactLink></li>}
+                {contact.email && (
+                  <li><span>Correo</span><ContactLink href={`mailto:${contact.email}`} channel="email">{contact.email}</ContactLink></li>
+                )}
+                {contact.zones.length > 0 && <li><span>Zonas</span><p>{contact.zones.join(", ")}</p></li>}
+                {contact.hours && <li><span>Horario</span><p>{contact.hours}</p></li>}
+              </ul>
+            )}
           </div>
 
-          <form className="quote-form">
-            <label>
-              Nombre
-              <input name="name" autoComplete="name" placeholder="¿Cómo le llamamos?" />
-            </label>
-            <label>
-              Teléfono
-              <input name="phone" type="tel" autoComplete="tel" placeholder="Número de contacto" />
-            </label>
-            <label className="full-field">
-              Servicio
-              <select name="service" id="quote-service" defaultValue="">
-                <option value="" disabled>Seleccione un área</option>
-                {services.map((service) => <option key={service.title}>{service.title}</option>)}
-                <option>Necesito orientación</option>
-              </select>
-            </label>
-            <label className="full-field">
-              Cuéntenos qué necesita
-              <textarea name="message" rows={4} placeholder="Ubicación, problema o tipo de proyecto..." />
-            </label>
-            <button className="form-button" type="submit">
-              Solicitar contacto <span aria-hidden="true">↗</span>
-            </button>
-            <p className="form-disclaimer">Al enviar acepta que le contactemos para coordinar su solicitud.</p>
-          </form>
+          <QuoteForm />
         </div>
       </section>
 
@@ -167,16 +165,28 @@ export default function Home() {
           <div className="footer-links">
             <a href="#servicios">Servicios</a>
             <a href="#nosotros">Nosotros</a>
+            <a href="#proyectos">Proyectos</a>
             <a href="#contacto">Contacto</a>
+          </div>
+          <div className="footer-contact">
+            {whatsapp && <ContactLink href={whatsapp} channel="whatsapp">WhatsApp</ContactLink>}
+            {phone && <ContactLink href={phone} channel="phone">{contact.phone}</ContactLink>}
+            {contact.email && <ContactLink href={`mailto:${contact.email}`} channel="email">{contact.email}</ContactLink>}
+            {socials.map((social) => (
+              <a key={social.network} href={social.url} target="_blank" rel="noopener noreferrer">{social.label}</a>
+            ))}
+            {contact.zones.length > 0 && <span>{contact.zones.join(" · ")}</span>}
           </div>
         </div>
         <div className="section-shell footer-bottom">
-          <span>© 2026 Soluciones Integrales</span>
+          <span>© {new Date().getFullYear()} Soluciones Integrales</span>
           <span>Costa Rica</span>
         </div>
       </footer>
 
-      <a className="mobile-contact" href="#contacto">Cotizar <span>↗</span></a>
+      <ContactLink className="mobile-contact" href={quoteHref} channel={quoteChannel}>
+        {whatsapp ? "Cotizar por WhatsApp" : "Cotizar"} <span>↗</span>
+      </ContactLink>
     </main>
   );
 }

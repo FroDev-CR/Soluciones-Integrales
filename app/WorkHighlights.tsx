@@ -5,6 +5,10 @@
 import { useRef, useState } from "react";
 import { highlightedPhotos, services, visibleHighlightIndex, type Photo } from "./data/services";
 import { ClientStories } from "./ClientStories";
+import { clientStories, publishedClients } from "./data/clients";
+
+// Los testimonios solo se muestran cuando hay al menos uno real y aprobado en data/clients.json.
+const hasPublishedClients = publishedClients(clientStories).length > 0;
 
 export function WorkHighlights({ onOpen }: { onOpen: (photos: Photo[], index: number) => void }) {
   const track = useRef<HTMLOListElement>(null);
@@ -68,7 +72,7 @@ export function WorkHighlights({ onOpen }: { onOpen: (photos: Photo[], index: nu
           <span className="work-swipe-hint" aria-hidden="true">Deslice para explorar ↔</span>
         </div>
 
-        <ClientStories />
+        {hasPublishedClients && <ClientStories />}
       </div>
     </section>
   );

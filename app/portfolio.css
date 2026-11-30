@@ -274,3 +274,6 @@
   .project-dialog[open], .carousel-image { animation: none; }
   .photo-service:hover, .photo-service:focus-within { transform: none; }
 }
+.project-dialog a.detail-quote { text-decoration: none; }
+.project-dialog .detail-quote-secondary { width: 100%; margin-top: 10px; padding: 12px 21px; border: 1px solid rgba(22, 11, 11, .2); border-radius: 10px; color: inherit; background: transparent; cursor: pointer; font-size: .78rem; font-weight: 700; }
+.project-dialog .detail-quote-secondary:hover { border-color: var(--rust); color: var(--rust); }

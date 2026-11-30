@@ -8,6 +8,8 @@ import {
   type Photo, type Service,
 } from "./data/services";
 import { WorkHighlights } from "./WorkHighlights";
+import { whatsappLink } from "./data/contact";
+import { trackEvent } from "./tracking";
 
 type Selection = { service?: Service; photos: Photo[]; initialIndex: number };
 
@@ -181,9 +183,24 @@ function ProjectDialog({ selection, onClose, onGallery, onQuote }: {
               {service.details.map((detail) => <li key={detail}>{detail}</li>)}
             </ul>
             <div className="service-quote-note"><strong>Para empezar</strong><p>{service.note}</p></div>
-            <button type="button" className="detail-quote" onClick={() => onQuote(service)}>
-              Cotizar este servicio <span aria-hidden="true">↗</span>
-            </button>
+            {(() => {
+              const whatsapp = whatsappLink(`Hola, vi su página y quiero cotizar: ${service.title}.`, service.id);
+              return whatsapp ? (
+                <>
+                  <a className="detail-quote" href={whatsapp} target="_blank" rel="noopener noreferrer"
+                    onClick={() => trackEvent("Contact", { content_name: "whatsapp", content_category: service.title })}>
+                    Cotizar por WhatsApp <span aria-hidden="true">↗</span>
+                  </a>
+                  <button type="button" className="detail-quote-secondary" onClick={() => onQuote(service)}>
+                    Prefiero llenar el formulario
+                  </button>
+                </>
+              ) : (
+                <button type="button" className="detail-quote" onClick={() => onQuote(service)}>
+                  Cotizar este servicio <span aria-hidden="true">↗</span>
+                </button>
+              );
+            })()}
           </div>
         )}
       </div>
