@@ -54,9 +54,7 @@ function businessJsonLd() {
     image: `${contact.siteUrl}/og.jpg`,
     description: "Gas LP, agua y bombeo, fontanería, jardinería, estructuras metálicas y obra en Costa Rica.",
     address: { "@type": "PostalAddress", addressCountry: "CR" },
-    areaServed: contact.zones.length > 0
-      ? contact.zones.map((zone) => ({ "@type": "AdministrativeArea", name: zone }))
-      : { "@type": "Country", name: "Costa Rica" },
+    areaServed: { "@type": "Country", name: "Costa Rica" },
     ...(phone ? { telephone: phone.replace("tel:", "") } : {}),
     ...(contact.email ? { email: contact.email } : {}),
     ...(socialLinks().length > 0 ? { sameAs: socialLinks().map((social) => social.url) } : {}),

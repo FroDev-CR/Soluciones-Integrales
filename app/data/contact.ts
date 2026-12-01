@@ -22,11 +22,11 @@ export const contact = {
   // TODO: correo de contacto. Ejemplo: "info@solucionesintegrales.cr".
   email: "",
 
-  // TODO: zonas donde trabajan. Ejemplo: ["San José", "Heredia", "Alajuela"].
-  zones: ["San José", "Cartago"] as string[],
+  // Zonas donde trabajan (se muestran en Contacto y el footer).
+  zones: ["Todo Costa Rica"] as string[],
 
   // Texto que acompaña a las zonas en la web (vacío = no se muestra).
-  zonesNote: "y donde haga falta llegar",
+  zonesNote: "",
 
   // TODO: horario de atención. Ejemplo: "Lunes a sábado, 7:00 a. m. a 5:00 p. m."
   hours: "",
